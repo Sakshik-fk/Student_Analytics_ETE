@@ -110,9 +110,9 @@ def initialize_database():
                         ],
                     )
                 connection.execute(
-                    "INSERT INTO app_metadata (key, value) VALUES (?, ?)",
-                    ("csv_imported", "true"),
-                )
+    "INSERT OR REPLACE INTO app_metadata (key, value) VALUES (?, ?)",
+    ("csv_imported", "true"),
+)
 
 
 def read_student_records():
